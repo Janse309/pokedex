@@ -220,10 +220,10 @@ async function renderEvoChain(pokemon) {
     const evoId = 'switch-case-section';
     showContainerSpinner(evoId);
     try {
-        let chain = await fetchEvolutionChain(pokemon.id);
-        let evolutions = [];
+        const chain = await fetchEvolutionChain(pokemon.id);
+        const evolutions = [];
         collectEvolutions(chain, evolutions);
-        let parts = renderEvoParts(evolutions);
+        const parts = renderEvoParts(evolutions);
         document.getElementById(evoId).innerHTML = getEvoChainTemplate(parts.join(''));
     } catch (error) {
         console.error("Failed to load evolution chain:");
