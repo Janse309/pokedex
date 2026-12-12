@@ -243,9 +243,9 @@ function renderEvoParts(evolutions) {
 }
 
 function updateButtonStyles() {
-    let aboutBtn = document.getElementById('about-btn');
-    let statsBtn = document.getElementById('base-stats-btn');
-    let evoBtn = document.getElementById('evo-chain-btn');
+    const aboutBtn = document.getElementById('about-btn');
+    const statsBtn = document.getElementById('base-stats-btn');
+    const evoBtn = document.getElementById('evo-chain-btn');
     aboutBtn.classList.remove('active');
     statsBtn.classList.remove('active');
     evoBtn.classList.remove('active');
