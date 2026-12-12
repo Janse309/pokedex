@@ -201,10 +201,9 @@ async function getMainPokemonInformation(pokemon) {
         abilitiesList += abilityName;
         if (i < pokemon.abilities.length - 1) { abilitiesList += ", "; }
     }
-    let weightKg = (pokemon.weight / 10).toFixed(2).replace(".", ",") + "kg";
-    let heightM = (pokemon.height * 10).toFixed() + "cm";
-    let flavorText = pokemon.flavorText || 'No description available.';
-    let mainType = pokemon.types[0].type.name;
+    const weightKg = (pokemon.weight / 10).toFixed(2).replace(".", ",") + "kg";
+    const heightM = (pokemon.height * 10).toFixed() + "cm";
+    const flavorText = pokemon.flavorText || 'No description available.';
     document.getElementById('switch-case-section').innerHTML = getAboutTemplate(weightKg, heightM, abilitiesList, flavorText);
 }
 
