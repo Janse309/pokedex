@@ -179,9 +179,9 @@ function changeTab(tabName) {
 }
 
 async function renderDetailInfo() {
-    let container = document.getElementById('switch-case-section');
-    let pokemon = currentPokemon[currentPokemonIndex];
-    let stats = {};
+    const container = document.getElementById('switch-case-section');
+    const pokemon = currentPokemon[currentPokemonIndex];
+    const stats = {};
     pokemon.stats.forEach(pokemonStats => { stats[pokemonStats.stat.name] = pokemonStats.base_stat; });
     try {
         switch (activePokemonInformation) {
