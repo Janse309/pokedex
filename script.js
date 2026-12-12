@@ -36,7 +36,7 @@ async function loadPokemon() {
     toggleLoadButton(true);
     showFullscreenSpinner();
     try {
-        let pkmnListData = await fetchPokemonList();
+        const pkmnListData = await fetchPokemonList();
         await fetchAndSaveDetails(pkmnListData.results);
         currentPokemon = allPokemon;
         renderAllPokemon();
