@@ -208,11 +208,9 @@ async function getMainPokemonInformation(pokemon) {
 }
 
 function collectEvolutions(chain, evolutions) {
-    let urlParts = chain.species.url.split('/');
-    let speciesId = urlParts[urlParts.length - 2];
-
+    const urlParts = chain.species.url.split('/');
+    const speciesId = urlParts[urlParts.length - 2];
     evolutions.push({ name: chain.species.name, id: speciesId });
-
     if (chain.evolves_to.length > 0) {
         collectEvolutions(chain.evolves_to[0], evolutions);
     }
