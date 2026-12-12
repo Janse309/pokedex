@@ -42,7 +42,7 @@ async function loadPokemon() {
         renderAllPokemon();
         OFFSET += LIMIT;
     } catch (error) {
-        console.error("Fehler beim Laden der Pokemon", error);
+        console.error("Failed to load Pokémon", error);
     } finally {
         hideFullscreenSpinner();
         toggleLoadButton(false);
