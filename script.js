@@ -92,15 +92,13 @@ async function fetchEvolutionChain(pokemonId) {
 }
 
 function renderAllPokemon() {
-    let pokemonContainer = document.getElementById('pokedex-gallery');
+    const pokemonContainer = document.getElementById('pokedex-gallery');
     let htmlContent = "";
 
     for (let index = 0; index < allPokemon.length; index++) {
-
-        let pokemon = allPokemon[index];
-        let mainType = pokemon.types[0].type.name;
-        let pokemonImg = pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default;
-
+        const pokemon = allPokemon[index];
+        const mainType = pokemon.types[0].type.name;
+        const pokemonImg = pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default;
         htmlContent += getPokemonInformationTemplate(pokemon, mainType, index, pokemonImg);
     }
     pokemonContainer.innerHTML = htmlContent;
