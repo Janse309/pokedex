@@ -290,11 +290,11 @@ function hideFullscreenSpinner() {
 }
 
 function showLoadMoreBtn() {
-    let loadMoreButton = document.getElementById('load-more-button');
+    const loadMoreButton = document.getElementById('load-more-button');
     loadMoreButton.classList.remove('d-none');
 }
 
 function hideLoadMoreBtn() {
-    let loadMoreButton = document.getElementById('load-more-button');
+    const loadMoreButton = document.getElementById('load-more-button');
     loadMoreButton.classList.add('d-none');
 }
