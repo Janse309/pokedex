@@ -128,11 +128,9 @@ async function ensureFlavorText(pokemon) {
 
 async function openDialog(index) {
     currentPokemonIndex = index;
-    let pokemon = currentPokemon[currentPokemonIndex];
+    const pokemon = currentPokemon[currentPokemonIndex];
     activePokemonInformation = 'main';
-
     await ensureFlavorText(pokemon);
-
     dialog.innerHTML = getPokemonDialogTemplate(pokemon);
     dialog.setAttribute('data-type', pokemon.types[0].type.name);
     getMainPokemonInformation(pokemon);
