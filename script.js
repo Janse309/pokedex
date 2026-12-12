@@ -42,7 +42,7 @@ async function loadPokemon() {
         renderAllPokemon();
         OFFSET += LIMIT;
     } catch (error) {
-        console.error("Failed to load Pokémon", error);
+        console.error("Failed to load Pokémon:", error);
     } finally {
         hideFullscreenSpinner();
         toggleLoadButton(false);
@@ -122,7 +122,7 @@ async function ensureFlavorText(pokemon) {
     try {
         pokemon.flavorText = await fetchFlavorText(pokemon.id);
     } catch (error) {
-        console.error("Fehler beim Laden des Flavor Textes", error);
+        console.error("Failed to load flavor text:", error);
     }
 }
 
@@ -190,7 +190,7 @@ async function renderDetailInfo() {
             case "evo-chain": await renderEvoChain(pokemon); break;
         }
     } catch (error) {
-        console.error("Fehler beim Tab-Wechsel:", error);
+        console.error("Failed to switch cases:", error);
     }
 }
 
@@ -229,7 +229,7 @@ async function renderEvoChain(pokemon) {
         let parts = renderEvoParts(evolutions);
         document.getElementById(evoId).innerHTML = getEvoChainTemplate(parts.join(''));
     } catch (error) {
-        console.error("Fehler beim Laden der Evolutionskette");
+        console.error("Failed to load evolution chain:");
         hideContainerSpinner(evoId);
     }
 }
