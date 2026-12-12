@@ -23,8 +23,8 @@ async function init() {
 }
 
 async function fetchPokemonList() {
-    let pokemonListUrl = `${BASE_URL}pokemon?limit=${LIMIT}&offset=${OFFSET}`;
-    let fetchPkmnResponse = await fetch(pokemonListUrl);
+    const pokemonListUrl = `${BASE_URL}pokemon?limit=${LIMIT}&offset=${OFFSET}`;
+    const fetchPkmnResponse = await fetch(pokemonListUrl);
     return await fetchPkmnResponse.json();
 }
 
