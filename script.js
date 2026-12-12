@@ -62,9 +62,9 @@ function toggleLoadButton(disable) {
 }
 
 async function fetchFlavorText(pokemonId) {
-    let response = await fetch(`${SPECIES_URL}${pokemonId}/`);
-    let data = await response.json();
-    let entry = findEnglishEntry(data.flavor_text_entries || []);
+    const response = await fetch(`${SPECIES_URL}${pokemonId}/`);
+    const data = await response.json();
+    const entry = findEnglishEntry(data.flavor_text_entries || []);
     return entry ? entry.flavor_text.replace(/[\n\f]/g, ' ') : 'No description available.';
 }
 
