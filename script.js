@@ -51,7 +51,7 @@ async function loadPokemon() {
 
 async function fetchAndSaveDetails(pokemonResults) {
     for (let i = 0; i < pokemonResults.length; i++) {
-        let details = await loadPokemonDetails(pokemonResults[i].url);
+        const details = await loadPokemonDetails(pokemonResults[i].url);
         allPokemon.push(details);
     }
 }
