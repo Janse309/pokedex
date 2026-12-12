@@ -108,11 +108,10 @@ function renderTypes(pokemon) {
     let typeText = "";
 
     for (let i = 0; i < pokemon.types.length; i++) {
-        let typeName = pokemon.types[i].type.name;
-        let typeUrl = pokemon.types[i].type.url;
-        let urlParts = typeUrl.split('/');
-        let typeId = urlParts[urlParts.length - 2];
-
+        const typeName = pokemon.types[i].type.name;
+        const typeUrl = pokemon.types[i].type.url;
+        const urlParts = typeUrl.split('/');
+        const typeId = urlParts[urlParts.length - 2];
         typeText += `<img class="type-icon" src="${ICON_URL}${typeId}.png" alt="${typeName}">`;
     }
     return typeText;
