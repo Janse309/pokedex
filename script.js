@@ -64,9 +64,7 @@ function toggleLoadButton(disable) {
 async function fetchFlavorText(pokemonId) {
     let response = await fetch(`${SPECIES_URL}${pokemonId}/`);
     let data = await response.json();
-
     let entry = findEnglishEntry(data.flavor_text_entries || []);
-
     return entry ? entry.flavor_text.replace(/[\n\f]/g, ' ') : 'No description available.';
 }
 
@@ -85,16 +83,11 @@ function findEnglishEntry(entries) {
 }
 
 async function fetchEvolutionChain(pokemonId) {
-    let responseSpecies = await fetch(`${SPECIES_URL}${pokemonId}/`);
-    let speciesData = await responseSpecies.json();
-
-    let evoChainUrl = speciesData.evolution_chain.url;
-    if (evoChainUrl.startsWith('http://')) {
-        evoChainUrl = evoChainUrl.replace('http://', 'https://');
-    }
-    let evoResponse = await fetch(evoChainUrl);
-    let evoData = await evoResponse.json();
-
+    const responseSpecies = await fetch(`${SPECIES_URL}${pokemonId}/`);
+    const speciesData = await responseSpecies.json();
+    const evoChainUrl = speciesData.evolution_chain.url;
+    const evoResponse = await fetch(evoChainUrl);
+    const evoData = await evoResponse.json();
     return evoData.chain;
 }
 
