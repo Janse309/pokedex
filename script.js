@@ -28,7 +28,7 @@ async function fetchPokemonList() {
 }
 
 async function loadPokemonDetails(pokemonDetailUrl) {
-    let response = await fetch(pokemonDetailUrl);
+    const response = await fetch(pokemonDetailUrl);
     return await response.json();
 }
 
