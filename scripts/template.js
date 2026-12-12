@@ -16,13 +16,13 @@ function getPokemonInformationTemplate(pokemon, mainType, index, pokemonImg) {
 function getPokemonDialogTemplate(pokemon) {
 
     return `
-        <article data-id="overlay-pokemon-name" class="dialog-container" onclick="event.stopPropagation()">
+        <article data-id="overlay-pokemon-name" class="dialog-container">
 
             <div class="dialog-image-container pokemon-background-color">
                 <header class="dialog-header">
                     <span>#${pokemon.id}</span>
                     <h2 class="pokemon-name">${pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h2>
-                    <button data-id="close-dialog-button" class="control-btn close-btn" onclick="closeDialog()">
+                    <button id="close-icon" data-id="close-dialog-button" class="control-btn close-btn">
                         <img class="close-img" src="./assets/icon/close.svg" alt="close">
                     </button>
                 </header>

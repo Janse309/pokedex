@@ -138,15 +138,13 @@ async function openDialog(index) {
     dialog.showModal();
 }
 
-function closeDialog() {
-    dialog.close();
-}
-
-function outsideClick(event) {
-    if (event.target.id === "pokemon-dialog") {
-        document.getElementById('pokemon-dialog').close();
+dialog.addEventListener('click', (event)=>{
+    const clickedOutside = event.target === dialog;
+    const clickedCloseButton = event.target.closest('#close-icon');
+    if (clickedOutside || clickedCloseButton) {
+        dialog.close();
     }
-}
+});
 
 function nextPokemon() {
     currentPokemonIndex++;
