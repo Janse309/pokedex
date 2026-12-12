@@ -232,7 +232,7 @@ async function renderEvoChain(pokemon) {
 }
 
 function renderEvoParts(evolutions) {
-    let parts = [];
+    const parts = [];
     for (let i = 0; i < evolutions.length; i++) {
         parts.push(getSingleEvoTemplate(evolutions[i]));
         if (i < evolutions.length - 1) {
