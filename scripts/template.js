@@ -130,7 +130,7 @@ function getSingleEvoTemplate(evo) {
 }
 
 function loadingSpinnerTemplate(cssClass) {
-  return `
+    return `
     <div class="${cssClass}">
       <img class="loading-spinner" src="./assets/icon/pokeball.png" alt="pokeball">
     </div>
