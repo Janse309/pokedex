@@ -57,7 +57,7 @@ async function fetchAndSaveDetails(pokemonResults) {
 }
 
 function toggleLoadButton(disable) {
-    let loadMoreBtn = document.getElementById("load-more-button");
+    const loadMoreBtn = document.getElementById("load-more-button");
     if (loadMoreBtn) loadMoreBtn.disabled = disable;
 }
 
